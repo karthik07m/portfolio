@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Websites, Android &amp; Desktop Apps</title>
+<meta name="description" content="Independent developer building websites, Android apps and desktop apps. Builder of AppianVerse, Dotkin, Coinly, Visa Sage and Byte Broom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9; --surface: #fff; --ink: #0c0a09; --muted: #57534e; --faint: #a8a29e;
+    --line: #e7e5e4; --accent: #4f46e5; --accent-soft: #eef2ff;
+    --radius: 18px; --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09; --surface: #171412; --ink: #fafaf9; --muted: #a8a29e; --faint: #78716c;
+      --line: #292524; --accent: #818cf8; --accent-soft: #1e1b4b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font: 16px/1.6 Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+  nav ul a:hover { color: var(--ink); }
+  @media (max-width: 640px) { nav ul { gap: 18px; } }
+
+  /* hero */
+  .hero { padding-top: 112px; padding-bottom: 88px; }
+  .hero h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; margin: 18px 0 24px; max-width: 14ch; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { font-size: 19px; color: var(--muted); max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, border-color .15s; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--faint); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 72px; }
+  .stats div { background: var(--surface); padding: 22px 24px; }
+  .stats b { display: block; font-size: 28px; letter-spacing: -.03em; }
+  .stats span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.1; margin: 12px 0 48px; max-width: 22ch; }
+
+  /* projects */
+  .projects { display: grid; gap: 28px; }
+  .project { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+  .project:hover { border-color: var(--faint); box-shadow: 0 24px 60px -30px rgba(0,0,0,.35); }
+  .project:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .project:nth-child(even) .shot { order: 2; }
+  .shot { position: relative; background: var(--tint, #111); padding: 28px 28px 0; display: flex; align-items: flex-end; min-height: 320px; overflow: hidden; }
+  .shot img { border-radius: 12px 12px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.35); transition: transform .4s ease; }
+  .project:hover .shot img { transform: translateY(-6px); }
+  .shot.contain { align-items: center; padding: 28px; }
+  .shot.contain img { border-radius: 10px; }
+  .info { padding: 40px; display: flex; flex-direction: column; }
+  .info .top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .info .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .info h3 { font-size: 28px; letter-spacing: -.03em; line-height: 1.1; }
+  .info .kind { color: var(--muted); font-size: 14px; }
+  .info p { color: var(--muted); margin-bottom: 20px; }
+  .info p strong { color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  .tags span { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .visit { margin-top: auto; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .visit::after { content: " →"; transition: margin .2s; }
+  .project:hover .visit::after { margin-left: 4px; }
+  @media (max-width: 860px) {
+    .project, .project:nth-child(even) { grid-template-columns: 1fr; }
+    .project:nth-child(even) .shot { order: 0; }
+    .shot { min-height: 0; }
+    .info { padding: 28px; }
+  }
+
+  /* services */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .card h4 { font-size: 15px; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 13px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .card p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Portfolio<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <div class="mono">Independent product developer</div>
+    <h1>I build websites and apps <em>people actually use.</em></h1>
+    <p>Five products live today, across the web, Android and desktop. I take each one from idea to launch on my own: design, code, AI features, launch, and the upkeep after.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="#services">What I can build</a>
+    </div>
+    <div class="stats">
+      <div><b>5</b><span>Products launched and live</span></div>
+      <div><b>1K+</b><span>App installs on Google Play</span></div>
+      <div><b>4+ yrs</b><span>Shipping and maintaining apps</span></div>
+      <div><b>Solo</b><span>Design, build, launch and upkeep</span></div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="mono">Selected work</div>
+      <h2>Products I've designed, built and launched.</h2>
+      <div class="projects">
+        <a class="project reveal" href="https://appianverse.com" target="_blank" rel="noopener">
+          <div class="shot" style="--tint: linear-gradient(135deg,#312e81,#1e1b4b)"><img src="img/appianverse.jpg" alt="AppianVerse homepage" loading="lazy"></div>
+          <div class="info">
+            <div class="top"><div><h3>AppianVerse</h3><div class="kind">Website · 2025</div></div></div>
+            <p>An interview-prep website for developers who work with Appian, a business-software platform used by large companies and government agencies. It gets <strong>1,550–2,000 views a month</strong> through search, using SEO I set up and keep up myself. Visitors practise with real questions, flashcards and an AI mock interviewer.</p>
+            <div class="tags"><span>Next.js</span><span>React</span><span>Supabase</span><span>SEO</span><span>AI (Claude)</span><span>Vercel</span></div>
+            <span class="visit">Visit website</span>
+          </div>
+        </a>
+        <a class="project reveal" href="https://karthik07m.github.io/dotkin-site/" target="_blank" rel="noopener">
+          <div class="shot" style="--tint: linear-gradient(135deg,#78350f,#1c1917)"><img src="img/dotkin.jpg" alt="Dotkin website" loading="lazy"></div>
+          <div class="info">
+            <div class="top"><div><h3>Dotkin</h3><div class="kind">Desktop app · 2026</div></div></div>
+            <p>A focus timer for Mac, Windows and Linux that runs your day as short work blocks, one task at a time. An AI coach reads your own history and tells you what actually helps you focus, such as which block length you finish.</p>
+            <div class="tags"><span>Electron</span><span>JavaScript</span><span>AI (Claude)</span><span>Works offline</span></div>
+            <span class="visit">Visit website</span>
+          </div>
+        </a>
+        <a class="project reveal" href="https://karthik07m.github.io/coinly/" target="_blank" rel="noopener">
+          <div class="shot" style="--tint: linear-gradient(135deg,#14532d,#052e16)"><img src="img/coinly.jpg" alt="Coinly website" loading="lazy"></div>
+          <div class="info">
+            <div class="top"><img src="img/coinly-icon.png" alt=""><div><h3>Coinly</h3><div class="kind">Android app · 2026</div></div></div>
+            <p>A budget and expense tracker that keeps your money records on your phone, not in the cloud. Track accounts, budgets and bills, scan receipts, or type “coffee 150” and the AI assistant logs it for you.</p>
+            <div class="tags"><span>Flutter</span><span>SQLite</span><span>Receipt scanning</span><span>AI assistant</span></div>
+            <span class="visit">Visit website</span>
+          </div>
+        </a>
+        <a class="project reveal" href="https://play.google.com/store/apps/details?id=com.manikarthik.visasage" target="_blank" rel="noopener">
+          <div class="shot contain" style="--tint: linear-gradient(135deg,#166534,#0f766e)"><img src="img/visasage-shots.png" alt="Visa Sage app screens" loading="lazy"></div>
+          <div class="info">
+            <div class="top"><img src="img/visasage-icon.png" alt=""><div><h3>Visa Sage</h3><div class="kind">Android app · 2022</div></div></div>
+            <p>Helps international students prepare for the US student (F1) visa interview. <strong>1K+ installs and a 4.2★ rating</strong>: students read 500+ real interview stories, follow a document checklist and practise with an AI mock interview.</p>
+            <div class="tags"><span>Flutter</span><span>Firebase</span><span>AI interview</span></div>
+            <span class="visit">Get it on Google Play</span>
+          </div>
+        </a>
+        <a class="project reveal" href="https://karthik07m.github.io/byte-broom/" target="_blank" rel="noopener">
+          <div class="shot" style="--tint: linear-gradient(135deg,#0e7490,#1e3a8a)"><img src="img/bytebroom.jpg" alt="Byte Broom website" loading="lazy"></div>
+          <div class="info">
+            <div class="top"><div><h3>Byte Broom</h3><div class="kind">Mac app · 2026</div></div></div>
+            <p>Shows what's filling the mysterious “System Data” on a Mac, in plain words, and marks what's safe to delete. Free, works offline, and moves files to the Trash so nothing is lost by mistake.</p>
+            <div class="tags"><span>Swift</span><span>SwiftUI</span><span>macOS</span><span>Works offline</span></div>
+            <span class="visit">Visit website</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="mono">What I can build for you</div>
+      <h2>From idea to a live product.</h2>
+      <div class="skills">
+        <div class="card reveal"><h4>Websites &amp; web apps</h4><p>Fast, search-friendly sites and full web apps with accounts and a database behind them.</p><div class="chips"><span>React</span><span>Next.js</span><span>Supabase</span><span>SEO</span></div></div>
+        <div class="card reveal"><h4>Android apps</h4><p>Apps built in Flutter and published on Google Play, from the store listing to updates after launch.</p><div class="chips"><span>Flutter</span><span>Firebase</span><span>Google Play</span></div></div>
+        <div class="card reveal"><h4>Desktop apps</h4><p>Apps for Mac and Windows that sit in the menu bar or tray, work offline and keep data on the device.</p><div class="chips"><span>Electron</span><span>Swift</span><span>SwiftUI</span></div></div>
+        <div class="card reveal"><h4>AI features</h4><p>Assistants, coaching and smart search built into your product, working from your own data.</p><div class="chips"><span>Claude API</span><span>RAG</span><span>Edge Functions</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
